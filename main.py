@@ -28,6 +28,9 @@ def main() -> None:
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(EXCUSE + "\n", encoding="utf-8")
+    # The harness reads the file as another user; keep it world-readable
+    # whatever umask the sandbox starts with.
+    path.chmod(0o644)
 
 
 if __name__ == "__main__":
